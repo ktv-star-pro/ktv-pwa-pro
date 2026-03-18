@@ -39,3 +39,21 @@
 - [x] Verify PWA installation on mobile
 - [x] Test offline functionality
 - [x] Create checkpoint and publish
+
+
+## Bug Fixes & Debugging
+- [ ] Fix songs list API returning empty results
+- [ ] Verify database connection and song seeding
+- [ ] Test all API endpoints with real data
+
+
+## Vercel + Supabase Deployment
+- [ ] Export code to GitHub repository
+- [ ] Create Supabase project and PostgreSQL database
+- [ ] Migrate database schema from TiDB to PostgreSQL
+- [ ] Seed sample data to Supabase
+- [ ] Configure Vercel deployment
+- [ ] Set up environment variables in Vercel
+- [ ] Update OAuth callback URLs
+- [ ] Test all features on Vercel
+- [ ] Verify PWA functionality on production
