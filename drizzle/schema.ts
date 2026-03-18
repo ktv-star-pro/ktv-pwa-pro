@@ -25,4 +25,29 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const songs = mysqlTable("songs", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  artist: varchar("artist", { length: 255 }).notNull(),
+  youtubeId: varchar("youtubeId", { length: 100 }).notNull(),
+  language: mysqlEnum("language", ["Myanmar", "English", "Thai", "Chinese", "Korean"]).default("English").notNull(),
+  genre: mysqlEnum("genre", ["Pop", "Rock", "Ballad", "R&B", "Hip-Hop", "Jazz", "Classical"]).default("Pop").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Song = typeof songs.$inferSelect;
+export type InsertSong = typeof songs.$inferInsert;
+
+export const payments = mysqlTable("payments", {
+  id: int("id").autoincrement().primaryKey(),
+  userName: varchar("userName", { length: 255 }).notNull(),
+  transId: varchar("transId", { length: 255 }).notNull().unique(),
+  amount: int("amount").notNull(), // in MMK
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Payment = typeof payments.$inferSelect;
+export type InsertPayment = typeof payments.$inferInsert;
